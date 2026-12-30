@@ -365,9 +365,10 @@ for epoch in range(num_epochs):
             break
         ppo_update(input_data, log_probs, masks, advantages, returns)
 
-    print(len(tokenized_dataset_train))
-    train_gen_lengths = [0] * len(tokenized_dataset_train)
-    for i in range(len(tokenized_dataset_train)):
+
+print(len(tokenized_dataset_train))
+train_gen_lengths = [0] * len(tokenized_dataset_train)
+for i in range(len(tokenized_dataset_train)):
         train_gen_lengths[i] = random.choice(list(range(
             output_min_length,
             output_max_length)))
